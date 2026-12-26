@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Azizie — Private PT Studio</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              300: '#c4b5fd',
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#6d28d9',
+              700: '#5b21b6',
+              800: '#4c1d95',
+              900: '#2e1065',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(109, 40, 217, 0.35); border-radius: 9999px; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .shake { animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both; }
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-2px, 0, 0); }
+      20%, 80% { transform: translate3d(4px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen antialiased transition-colors duration-200">
+
+  <!-- ==================== PRIVACY PIN LOCK GATE ==================== -->
+  <div id="lockScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-950 via-brand-900 to-slate-900 p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-white/10 backdrop-blur-xl border border-white/15 p-8 shadow-2xl text-white">
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-brand-600/40 mb-4">
+          <i data-lucide="lock" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight">Coach Azizie</h1>
+        <p class="text-xs text-brand-200 mt-1">Private PT Studio · Anytime Fitness Coalfields</p>
+        <p class="text-sm text-slate-300 mt-3">Enter your 4-digit PIN to unlock</p>
+      </div>
+
+      <div id="pinDots" class="flex items-center justify-center gap-4 mb-5">
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-brand-300 transition-all"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-brand-300 transition-all"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-brand-300 transition-all"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-brand-300 transition-all"></span>
+      </div>
+      <p id="pinError" class="text-center text-rose-400 text-xs font-medium h-4 mb-3"></p>
+
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        <button onclick="enterPin('1')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">1</button>
+        <button onclick="enterPin('2')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">2</button>
+        <button onclick="enterPin('3')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">3</button>
+        <button onclick="enterPin('4')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">4</button>
+        <button onclick="enterPin('5')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">5</button>
+        <button onclick="enterPin('6')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">6</button>
+        <button onclick="enterPin('7')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">7</button>
+        <button onclick="enterPin('8')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">8</button>
+        <button onclick="enterPin('9')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">9</button>
+        <button onclick="clearPin()" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 text-sm font-medium text-slate-300 transition">Clear</button>
+        <button onclick="enterPin('0')" class="h-14 rounded-2xl bg-white/10 hover:bg-white/20 active:scale-95 text-xl font-semibold transition">0</button>
+        <button onclick="backspacePin()" class="h-14 rounded-2xl bg-white/5 hover:bg-white/15 active:scale-95 flex items-center justify-center text-slate-300 transition">
+          <i data-lucide="delete" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-center text-[11px] text-slate-400">Default PIN: <span class="font-semibold text-brand-200">1234</span> · Change anytime in Settings</p>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-600/25 shrink-0">
+            <i data-lucide="dumbbell" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-sm sm:text-base tracking-tight truncate">Coach Azizie — Private PT Studio</h1>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Anytime Fitness · Coalfields Retail Park, Selangor</p>
+          </div>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-2xl">
+          <button onclick="switchTab('overview')" data-tab="overview" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition">Overview</button>
+          <button onclick="switchTab('clients')" data-tab="clients" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition">Clients (16)</button>
+          <button onclick="switchTab('cardio')" data-tab="cardio" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition">Cardio Tracker</button>
+          <button onclick="switchTab('diary')" data-tab="diary" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition">PT Diary</button>
+          <button onclick="switchTab('calendar')" data-tab="calendar" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition">Calendar</button>
+          <button onclick="switchTab('settings')" data-tab="settings" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-semibold transition">Settings</button>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="openSessionModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold shadow-sm transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Log Session</span>
+          </button>
+          <button onclick="toggleTheme()" title="Toggle Theme" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+          <button onclick="lockApp()" title="Lock Studio" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/40 transition">
+            <i data-lucide="lock" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 pb-24 lg:pb-10">
+
+      <!-- ==================== TAB: OVERVIEW ==================== -->
+      <section id="tab-overview" class="tab-panel space-y-6 fade-in">
+        <!-- Banner -->
+        <div class="rounded-3xl bg-gradient-to-r from-brand-700 via-brand-600 to-indigo-600 p-5 sm:p-6 text-white shadow-lg shadow-brand-700/20 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <p id="todayLabel" class="text-brand-100 text-xs font-semibold uppercase tracking-wider"></p>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">Welcome back, Coach Azizie!</h2>
+            <p class="text-sm text-brand-100 mt-1">Live sync from your <span class="font-semibold text-white">CLIENT !</span> sheet &amp; Google Calendar bookings.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="openClientModal()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="user-plus" class="w-4 h-4"></i> Add Client
+            </button>
+            <button onclick="openSessionModal()" class="px-3.5 py-2 rounded-xl bg-white text-brand-700 hover:bg-brand-50 text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="clipboard-check" class="w-4 h-4"></i> Log Session
+            </button>
+            <button onclick="openCardioModal()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+              <i data-lucide="activity" class="w-4 h-4"></i> Log Cardio
+            </button>
+            <button onclick="switchTab('diary')" class="px-3.5 py-2 rounded-xl bg-indigo-900/50 hover:bg-indigo-900/70 border border-white/20 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-4 h-4"></i> PT Diary
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Active Clients</p>
+            <p id="kpiActiveClients" class="text-2xl font-extrabold mt-1 text-brand-600 dark:text-brand-400">16</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Total Sessions</p>
+            <p id="kpiTotalSessions" class="text-2xl font-extrabold mt-1">496</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Completed</p>
+            <p id="kpiCompleted" class="text-2xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400">101</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Leftover</p>
+            <p id="kpiLeftover" class="text-2xl font-extrabold mt-1 text-amber-600 dark:text-amber-400">395</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Completion %</p>
+            <p id="kpiCompletionPct" class="text-2xl font-extrabold mt-1 text-indigo-600 dark:text-indigo-400">20.4%</p>
+          </div>
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+            <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Avg Rating</p>
+            <p id="kpiAvgRating" class="text-2xl font-extrabold mt-1 text-brand-600 dark:text-brand-400">-</p>
+          </div>
+        </div>
+
+        <!-- Recent Sessions + Top Progress -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-base">Recent Session Activity</h3>
+              <button onclick="switchTab('clients')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">Open Clients →</button>
+            </div>
+            <div id="overviewRecentSessions" class="space-y-3"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-bold text-base">Cardio Compliance</h3>
+              <button onclick="switchTab('cardio')" class="text-xs font-semibold text-brand-600 dark:text-brand-400 hover:underline">View All →</button>
+            </div>
+            <div class="mb-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+              Daily Rule: <strong>30 min – 1 hour / day</strong> treadmill required per client.
+            </div>
+            <div id="overviewCardioSnap" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: CLIENTS DIRECTORY ==================== -->
+      <section id="tab-clients" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Clients Directory</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Tap any client to open their Session History, Treadmill Cardio &amp; PT Diary.</p>
+          </div>
+          <button onclick="openClientModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i> Add Client
+          </button>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+            <input id="clientSearch" oninput="renderClients()" type="text" placeholder="Search name, email, phone, or notes..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div class="flex flex-wrap gap-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-1 rounded-xl">
+            <button onclick="setClientFilter('All')" data-cf="All" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">All</button>
+            <button onclick="setClientFilter('ACTIVATION DAY')" data-cf="ACTIVATION DAY" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Activation Day</button>
+            <button onclick="setClientFilter('PRE-SALES')" data-cf="PRE-SALES" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Pre-Sales</button>
+            <button onclick="setClientFilter('Active')" data-cf="Active" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Active</button>
+            <button onclick="setClientFilter('Inactive')" data-cf="Inactive" class="cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Inactive</button>
+          </div>
+        </div>
+
+        <div id="clientsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ==================== TAB: CARDIO TRACKER (ALL CLIENTS) ==================== -->
+      <section id="tab-cardio" class="tab-panel hidden space-y-5 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Treadmill Cardio Tracker</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Daily Target Rule: <span class="font-bold text-emerald-600 dark:text-emerald-400">30 min – 1 hour / day required</span></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="clearCardioBtn" onclick="handleClearCardioClick()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/70 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 dark:hover:bg-rose-950/70 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold transition">
+              <i data-lucide="trash-2" class="w-4 h-4"></i> Clear All Cardio
+            </button>
+            <button onclick="openCardioModal()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4"></i> Log Cardio
+            </button>
+          </div>
+        </div>
+
+        <!-- Client Cardio Summary Table -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
+                <tr>
+                  <th class="px-4 py-3 font-semibold">Client</th>
+                  <th class="px-4 py-3 font-semibold">Total Hours</th>
+                  <th class="px-4 py-3 font-semibold">Sessions Logged</th>
+                  <th class="px-4 py-3 font-semibold">Last Speed / Incline</th>
+                  <th class="px-4 py-3 font-semibold">Last Status (30–60m)</th>
+                  <th class="px-4 py-3 font-semibold text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="cardioSummaryBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: PT DIARY (ALL CLIENTS) ==================== -->
+      <section id="tab-diary" class="tab-panel hidden space-y-5 fade-in">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">PT Diary — Weight &amp; Lifting Log</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Record current body weight (kg), exercises, sets, reps, and weights lifted.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Entry Form -->
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm h-fit">
+            <h3 class="font-bold text-base mb-4 flex items-center gap-2">
+              <i data-lucide="notebook-pen" class="w-4 h-4 text-brand-600"></i> New Diary Entry
+            </h3>
+            <form onsubmit="saveMasterDiary(event)" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Client *</label>
+                <select id="diaryClientSelect" required class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Date *</label>
+                  <input id="diaryDateInput" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Time *</label>
+                  <input id="diaryTimeInput" type="time" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Current Body Weight (kg)</label>
+                <input id="diaryBodyWeightInput" type="number" step="0.1" placeholder="e.g., 72.5" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+              </div>
+
+              <!-- Dynamic Exercise Rows -->
+              <div class="pt-1">
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Exercises (Sets / Reps / Weight kg)</label>
+                  <button type="button" onclick="addExerciseRow()" class="text-xs font-bold text-brand-600 dark:text-brand-400 hover:underline">+ Add Row</button>
+                </div>
+                <div id="diaryExerciseRows" class="space-y-2"></div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Diary Notes</label>
+                <textarea id="diaryNotesInput" rows="2" placeholder="Form cues, fatigue, PRs..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm resize-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+                Save PT Diary Entry
+              </button>
+            </form>
+          </div>
+
+          <!-- Master Diary Feed -->
+          <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <h3 class="font-bold text-base">Recent Diary Entries</h3>
+              <select id="diaryFilterClient" onchange="renderMasterDiary()" class="px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+                <option value="all">All Clients</option>
+              </select>
+            </div>
+            <div id="masterDiaryList" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: GOOGLE CALENDAR SYNC ==================== -->
+      <section id="tab-calendar" class="tab-panel hidden space-y-6 fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Google Calendar Sync</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Coach account: <span class="font-semibold text-slate-700 dark:text-slate-200">coachazizie@gmail.com</span> · Anytime Fitness Coalfields Retail Park</p>
+          </div>
+          <a href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition">
+            <i data-lucide="calendar" class="w-4 h-4"></i> Open Google Calendar
+          </a>
+        </div>
+
+        <!-- Connect Live Panel -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+          <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div>
+              <h3 class="font-bold text-base flex items-center gap-2">
+                <i data-lucide="link-2" class="w-4 h-4 text-blue-600"></i> Connect Live Google Calendar
+              </h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Paste your Google Calendar Secret iCal URL (`.ics`) or save an OAuth 2.0 Client ID for live syncing.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">Dec 2026 Bookings Loaded</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <input id="gcalIcalInput" type="url" placeholder="https://calendar.google.com/calendar/ical/..." class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <input id="gcalClientIdInput" type="text" placeholder="OAuth 2.0 Web Client ID (optional)" class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="saveCalendarConfig()" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">Save Sync Settings</button>
+            <button onclick="showToast('Appointment schedule link copied!')" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition">
+              <i data-lucide="share-2" class="w-3.5 h-3.5 inline mr-1"></i> Appointment Schedule
+            </button>
+          </div>
+        </div>
+
+        <!-- December 2026 Bookings Grid -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <h3 class="font-bold text-base mb-4">December 2026 Client Bookings</h3>
+          <div id="calendarBookingsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- ==================== TAB: SETTINGS & BACKUP ==================== -->
+      <section id="tab-settings" class="tab-panel hidden space-y-6 max-w-2xl fade-in">
+        <div>
+          <h2 class="text-xl font-bold tracking-tight">Settings &amp; Backup</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Manage security PIN, local data backups, and demo reset.</p>
+        </div>
+
+        <!-- Change PIN -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h3 class="font-bold text-base">Change Privacy PIN</h3>
+          <form onsubmit="changePin(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <input id="curPin" type="password" inputmode="numeric" maxlength="4" placeholder="Current PIN" required class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <input id="newPin" type="password" inputmode="numeric" maxlength="4" placeholder="New 4-digit PIN" required class="px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+            <button type="submit" class="px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Update PIN</button>
+          </form>
+        </div>
+
+        <!-- Export / Import -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3">
+          <h3 class="font-bold text-base">Backup &amp; Portability</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">All client packages, sessions, cardio logs, and PT diary notes auto-save to this browser.</p>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="exportCSV()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition">Export Sessions CSV</button>
+            <button onclick="exportJSON()" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition">Backup Full JSON</button>
+            <label class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition cursor-pointer">
+              Import JSON
+              <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- Reset -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-base text-rose-600 dark:text-rose-400">Cardio &amp; Demo Data Controls</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Clear all treadmill cardio logs or restore all 16 pre-loaded clients and sample logs.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="settingsClearCardioBtn" onclick="handleClearCardioClick()" class="px-4 py-2.5 rounded-xl border border-rose-200 dark:border-rose-900/70 bg-rose-50 dark:bg-rose-950/40 hover:bg-rose-100 text-rose-700 dark:text-rose-300 text-xs font-semibold transition">Clear All Cardio</button>
+            <button onclick="resetDemoData()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Reset Demo Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 py-1.5 grid grid-cols-6 gap-0.5">
+      <button onclick="switchTab('overview')" data-tab="overview" class="mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Home</span>
+      </button>
+      <button onclick="switchTab('clients')" data-tab="clients" class="mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="users" class="w-4 h-4"></i><span>Clients</span>
+      </button>
+      <button onclick="switchTab('cardio')" data-tab="cardio" class="mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="activity" class="w-4 h-4"></i><span>Cardio</span>
+      </button>
+      <button onclick="switchTab('diary')" data-tab="diary" class="mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="book-open" class="w-4 h-4"></i><span>Diary</span>
+      </button>
+      <button onclick="switchTab('calendar')" data-tab="calendar" class="mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="calendar" class="w-4 h-4"></i><span>Cal</span>
+      </button>
+      <button onclick="switchTab('settings')" data-tab="settings" class="mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-semibold">
+        <i data-lucide="settings" class="w-4 h-4"></i><span>Set</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== CLIENT PROFILE DRAWER (3 SUB-TABS) ==================== -->
+  <div id="clientDrawer" class="hidden fixed inset-0 z-40 flex items-end sm:items-center justify-center bg-slate-950/60 backdrop-blur-sm sm:p-4">
+    <div class="w-full max-w-3xl max-h-[92vh] flex flex-col rounded-t-3xl sm:rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden fade-in">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h3 id="drawerName" class="text-xl font-bold truncate"></h3>
+            <span id="drawerPkgBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+            <span id="drawerStatusBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold"></span>
+          </div>
+          <p id="drawerNotes" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+          <p id="drawerContact" class="text-[11px] text-slate-400 mt-0.5"></p>
+        </div>
+        <button onclick="closeClientDrawer()" class="w-9 h-9 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Drawer Sub-Tabs -->
+      <div class="px-5 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto">
+        <button onclick="switchDrawerSubTab('sessions')" data-dst="sessions" class="dst-btn pb-2.5 px-2 text-xs font-bold border-b-2 transition whitespace-nowrap">Session History</button>
+        <button onclick="switchDrawerSubTab('cardio')" data-dst="cardio" class="dst-btn pb-2.5 px-2 text-xs font-bold border-b-2 transition whitespace-nowrap">Treadmill Cardio</button>
+        <button onclick="switchDrawerSubTab('diary')" data-dst="diary" class="dst-btn pb-2.5 px-2 text-xs font-bold border-b-2 transition whitespace-nowrap">PT Diary &amp; Weight</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Package Summary Bar -->
+        <div class="grid grid-cols-4 gap-2 text-center">
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5">
+            <div id="drawerTotal" class="text-base font-extrabold">0</div>
+            <div class="text-[10px] text-slate-500">Total</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5">
+            <div id="drawerCompleted" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
+            <div class="text-[10px] text-slate-500">Completed</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5">
+            <div id="drawerLeftover" class="text-base font-extrabold text-amber-600 dark:text-amber-400">0</div>
+            <div class="text-[10px] text-slate-500">Leftover</div>
+          </div>
+          <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2.5">
+            <div id="drawerPct" class="text-base font-extrabold text-brand-600 dark:text-brand-400">0%</div>
+            <div class="text-[10px] text-slate-500">Progress</div>
+          </div>
+        </div>
+
+        <!-- Sub-Tab 1: Sessions -->
+        <div id="dst-sessions" class="dst-panel space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Logged Sessions</h4>
+            <button id="drawerLogSessionBtn" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">+ Log Session</button>
+          </div>
+          <div id="drawerSessionsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Sub-Tab 2: Treadmill Cardio -->
+        <div id="dst-cardio" class="dst-panel hidden space-y-4">
+          <div class="p-3.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold text-emerald-800 dark:text-emerald-300">Daily Target Rule: 30 min – 1 hour / day required</p>
+              <p class="text-[11px] text-emerald-700 dark:text-emerald-400">Total treadmill hours completed: <strong id="drawerCardioTotalHours">0.0 hrs</strong></p>
+            </div>
+            <button id="drawerLogCardioBtn" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">+ Log Cardio</button>
+          </div>
+          <div id="drawerCardioList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Sub-Tab 3: PT Diary -->
+        <div id="dst-diary" class="dst-panel hidden space-y-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xs text-slate-500">Latest Body Weight: <strong id="drawerLatestWeight" class="text-slate-900 dark:text-white">-</strong></p>
+            <button id="drawerAddDiaryBtn" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition">+ New Entry</button>
+          </div>
+          <div id="drawerDiaryList" class="space-y-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ADD / EDIT CLIENT ==================== -->
+  <div id="clientModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">Add New Client</h3>
+        <button onclick="closeModal('clientModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="saveClient(event)" class="space-y-3.5">
+        <input id="cName" type="text" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        <div class="grid grid-cols-2 gap-3">
+          <input id="cTotal" type="number" min="1" required value="12" placeholder="Total Sessions *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <select id="cPkg" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+            <option value="ACTIVATION DAY">ACTIVATION DAY</option>
+            <option value="PRE-SALES">PRE-SALES</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="cPhone" type="text" placeholder="Phone (Optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input id="cEmail" type="email" placeholder="Email (Optional)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <textarea id="cNotes" rows="2" placeholder="Program / Notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm resize-none"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('clientModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-500">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Save Client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOG SESSION ==================== -->
+  <div id="sessionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">Log Training Session</h3>
+        <button onclick="closeModal('sessionModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form onsubmit="saveSession(event)" class="space-y-3.5">
+        <select id="sClient" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="sDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          <input id="sTime" type="time" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        </div>
+        <input id="sFocus" type="text" required placeholder="Focus area (e.g., Leg Day / Core)" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        <div>
+          <div class="flex justify-between text-xs font-semibold mb-1.5"><span>Rating (1–10)</span><span id="sRatingLabel" class="text-brand-600">8 / 10</span></div>
+          <div id="sRatingPills" class="grid grid-cols-10 gap-1"></div>
+        </div>
+        <textarea id="sNotes" rows="2" placeholder="Session notes..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm resize-none"></textarea>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('sessionModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-500">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LOG CARDIO ==================== -->
+  <div id="cardioModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl fade-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">Log Treadmill Cardio</h3>
+        <button onclick="closeModal('cardioModal')" class="w-8 h-8 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div class="mb-3 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+        Target: 30 min – 1 hour / day required
+      </div>
+      <form onsubmit="saveCardio(event)" class="space-y-3.5">
+        <select id="cdClient" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></select>
+        <input id="cdDate" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Minutes *</label>
+            <input id="cdMin" type="number" min="1" max="240" required value="45" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Speed (km/h)</label>
+            <input id="cdSpeed" type="number" step="0.1" value="5.5" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-1">Incline (%)</label>
+            <input id="cdIncline" type="number" step="0.5" value="8" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('cardioModal')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-500">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Save Cardio</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-20 lg:bottom-6 right-4 z-50 px-4 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold shadow-xl fade-in"></div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'coach_azizie_studio_v2';
+    const PIN_KEY = 'coach_azizie_pin_v2';
+    const THEME_KEY = 'coach_azizie_theme_v2';
+
+    // Exact 16 Real Active Clients from Coach Azizie's Google Sheet "CLIENT !"
+    const INITIAL_CLIENTS = [
+      { id: 'c1', name: 'ABDPUL RAZAK & WIFE', total: 35, baseCompleted: 7, pkg: 'ACTIVATION DAY', status: 'Active', email: '', phone: '', notes: 'Elderly Program / Functional / Hyrox' },
+      { id: 'c2', name: 'KEE SIEW LIN', total: 32, baseCompleted: 8, pkg: 'ACTIVATION DAY', status: 'Active', email: 'keesiewlin@yahoo.com', phone: '0122346990', notes: 'Leg Day, Back/Bicep, Circuit Training' },
+      { id: 'c3', name: 'MOHD FADHIL', total: 42, baseCompleted: 4, pkg: 'ACTIVATION DAY', status: 'Active', email: 'fadhilsecm12@gmail.com', phone: '', notes: 'Basic Foundation, Functional Workout' },
+      { id: 'c4', name: 'MOHD HAFIZUDDIN', total: 60, baseCompleted: 8, pkg: 'ACTIVATION DAY', status: 'Active', email: 'xpaham2@gmail.com', phone: '0104003213', notes: 'Chest/Tricep, Leg, Back/Bicep, Shoulder' },
+      { id: 'c5', name: 'AZLAN', total: 60, baseCompleted: 10, pkg: 'ACTIVATION DAY', status: 'Active', email: 'alanpj84@gmail.com', phone: '0129284958', notes: 'Leg, Chest/Tricep, Shoulder/Trap/Core' },
+      { id: 'c6', name: 'LIM KENG', total: 50, baseCompleted: 9, pkg: 'ACTIVATION DAY', status: 'Active', email: 'kengaik.lim@gmail.com', phone: '', notes: 'Chest/Shoulder/Tricep, Back/Bicep, Leg' },
+      { id: 'c7', name: 'MIZI', total: 38, baseCompleted: 13, pkg: 'ACTIVATION DAY', status: 'Active', email: 'shamizijamil@gmail.com', phone: '0106690442', notes: 'Chest/Tricep, Back/Bicep, Leg, Recovery/Abs' },
+      { id: 'c8', name: 'SHAIFUL', total: 14, baseCompleted: 3, pkg: 'ACTIVATION DAY', status: 'Active', email: '', phone: '', notes: 'Chest/Shoulder/Tricep, Shoulder/Core' },
+      { id: 'c9', name: 'KHAIZUL', total: 14, baseCompleted: 0, pkg: 'ACTIVATION DAY', status: 'Active', email: '', phone: '', notes: 'New client ready for foundation' },
+      { id: 'c10', name: 'VINSON', total: 32, baseCompleted: 7, pkg: 'ACTIVATION DAY', status: 'Active', email: '', phone: '', notes: 'Elderly Program (Upper/Lower/Strength Advance)' },
+      { id: 'c11', name: 'ZULAIKA', total: 32, baseCompleted: 3, pkg: 'ACTIVATION DAY', status: 'Active', email: 'sitizulaikhazhar241@gmail.com', phone: '', notes: 'Body Weight, Back/Bicep/Core' },
+      { id: 'c12', name: 'TAN', total: 32, baseCompleted: 2, pkg: 'ACTIVATION DAY', status: 'Active', email: '', phone: '', notes: 'Foundation Workout, Elderly Program' },
+      { id: 'c13', name: 'KUMAREN', total: 14, baseCompleted: 10, pkg: 'ACTIVATION DAY', status: 'Active', email: 'kumaren1990@gmail.com', phone: '0173497130', notes: 'Full Body Circuit, Leg, Chest/Tricep, Back/Bicep' },
+      { id: 'c14', name: 'DAYAT AZMI', total: 12, baseCompleted: 3, pkg: 'ACTIVATION DAY', status: 'Active', email: '', phone: '', notes: 'Basic Foundation, Functional/Back Workout' },
+      { id: 'c15', name: 'SARRA', total: 15, baseCompleted: 8, pkg: 'PRE-SALES', status: 'Active', email: 'sarrajais@gmail.com', phone: '0145135330', notes: '4-Week Strength & Conditioning (Back/Bicep, Leg, Shoulder/Trap, Chest/Tricep/Core)' },
+      { id: 'c16', name: 'KHAI', total: 14, baseCompleted: 6, pkg: 'PRE-SALES', status: 'Active', email: 'yenoelly@gmail.com', phone: '0172421272', notes: 'Full Body, Chest/Tricep, Shoulder/Trap, Back/Bicep/Core' }
+    ];
+
+    const INITIAL_SESSIONS = [
+      { id: 's1', clientId: 'c15', date: '2026-12-21', time: '09:30', focus: 'Chest/Tricep/Core', rating: 9, notes: 'Great pressing control and core stability.', isSample: true },
+      { id: 's2', clientId: 'c13', date: '2026-12-21', time: '11:00', focus: 'Chest/Tricep/Core', rating: 9, notes: 'High energy, pushed final circuit sets.', isSample: true },
+      { id: 's3', clientId: 'c7', date: '2026-12-21', time: '17:00', focus: 'Chest/Tricep/Core', rating: 8, notes: 'Good pump and form on dips.', isSample: true },
+      { id: 's4', clientId: 'c4', date: '2026-12-21', time: '20:00', focus: 'Shoulder/Bicep/Tricep', rating: 8, notes: 'Solid overhead stability.', isSample: true },
+      { id: 's5', clientId: 'c1', date: '2026-12-19', time: '09:00', focus: 'Elderly Hyrox', rating: 9, notes: 'Great teamwork on sled & row intervals.', isSample: true },
+      { id: 's6', clientId: 'c12', date: '2026-12-19', time: '10:30', focus: 'Elderly Program', rating: 8, notes: 'Improved squat depth and balance.', isSample: true },
+      { id: 's7', clientId: 'c14', date: '2026-12-19', time: '14:00', focus: 'Functional/Back', rating: 8, notes: 'Rowing mechanics looking cleaner.', isSample: true },
+      { id: 's8', clientId: 'c2', date: '2026-12-11', time: '18:00', focus: 'Leg Day/Core', rating: 8, notes: 'Strong leg press progression.', isSample: true },
+      { id: 's9', clientId: 'c5', date: '2026-12-14', time: '19:30', focus: 'Leg/Core', rating: 9, notes: 'Excellent tempo on lunges.', isSample: true },
+      { id: 's10', clientId: 'c16', date: '2026-12-16', time: '20:00', focus: 'Back/Bicep/Core', rating: 8, notes: 'Consistent pull-down strength.', isSample: true }
+    ];
+
+    const INITIAL_CARDIO = [];
+
+    const INITIAL_DIARY = [
+      {
+        id: 'd1', clientId: 'c15', date: '2026-12-21', time: '09:30', bodyWeight: 61.4,
+        exercises: [
+          { name: 'Incline DB Press', sets: 4, reps: 10, weight: 12.5 },
+          { name: 'Cable Tricep Pushdown', sets: 3, reps: 12, weight: 20 }
+        ],
+        notes: 'Strength progressing steadily every week.'
+      },
+      {
+        id: 'd2', clientId: 'c13', date: '2026-12-21', time: '11:00', bodyWeight: 74.2,
+        exercises: [
+          { name: 'Barbell Bench Press', sets: 4, reps: 8, weight: 65 },
+          { name: 'Hanging Knee Raise', sets: 3, reps: 15, weight: 0 }
+        ],
+        notes: 'Hit clean reps on 65kg bench.'
+      }
+    ];
+
+    const CALENDAR_BOOKINGS = [
+      { date: 'Dec 21', time: '09:30', name: 'SARRA jais', focus: 'Chest/Tricep/Core', loc: 'AF Coalfields' },
+      { date: 'Dec 21', time: '11:00', name: 'Kumaren', focus: 'Chest/Tricep/Core', loc: 'AF Coalfields' },
+      { date: 'Dec 21', time: '17:00', name: 'Shamizi Jamil', focus: 'Chest/Tricep/Core', loc: 'AF Coalfields' },
+      { date: 'Dec 21', time: '20:00', name: 'Mohd Hafizuddin', focus: 'Shoulder/Bicep/Tricep', loc: 'AF Coalfields' },
+      { date: 'Dec 19', time: '09:00', name: 'SiewLin Kee', focus: 'Circuit / Leg', loc: 'AF Coalfields' },
+      { date: 'Dec 18', time: '18:30', name: 'lim Alwing', focus: 'Upper Body', loc: 'AF Coalfields' },
+      { date: 'Dec 17', time: '19:00', name: 'Zulaikha Azhar', focus: 'Back/Bicep/Core', loc: 'AF Coalfields' },
+      { date: 'Dec 16', time: '20:00', name: 'Khairul riduan', focus: 'Full Body', loc: 'AF Coalfields' },
+      { date: 'Dec 14', time: '19:30', name: 'Azlan bidin', focus: 'Leg/Core', loc: 'AF Coalfields' },
+      { date: 'Dec 12', time: '10:00', name: 'Shiela Othman', focus: 'Consultation / Trial', loc: 'AF Coalfields' },
+      { date: 'Dec 10', time: '17:30', name: 'Wee Chin Sheng', focus: 'Foundation PT', loc: 'AF Coalfields' }
+    ];
+
+    let state = { clients: [], sessions: [], cardio: [], diary: [] };
+    let pinBuffer = '';
+    let clientFilter = 'All';
+    let sRating = 8;
+    let activeDrawerClientId = null;
+
+    // ==================== HELPERS ====================
+    function mytDate() {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kuala_Lumpur', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    }
+    function mytTime() {
+      return new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kuala_Lumpur', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+    }
+    function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        state = JSON.parse(raw);
+        if (!Array.isArray(state.cardio)) state.cardio = [];
+      } else {
+        state = {
+          clients: JSON.parse(JSON.stringify(INITIAL_CLIENTS)),
+          sessions: JSON.parse(JSON.stringify(INITIAL_SESSIONS)),
+          cardio: [],
+          diary: JSON.parse(JSON.stringify(INITIAL_DIARY))
+        };
+        saveState();
+      }
+    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function getPin() { return localStorage.getItem(PIN_KEY) || '1234'; }
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2400);
+    }
+
+    let confirmClearCardioArmed = false;
+    let confirmClearCardioTimer = null;
+    function handleClearCardioClick() {
+      if (!state.cardio.length) {
+        showToast('Cardio logs are already empty (0.0 hrs).');
+        return;
+      }
+      if (!confirmClearCardioArmed) {
+        confirmClearCardioArmed = true;
+        ['clearCardioBtn', 'settingsClearCardioBtn'].forEach(id => {
+          const btn = document.getElementById(id);
+          if (btn) btn.textContent = 'Click again to confirm clear';
+        });
+        showToast('Click Clear All Cardio again to confirm.');
+        clearTimeout(confirmClearCardioTimer);
+        confirmClearCardioTimer = setTimeout(() => {
+          confirmClearCardioArmed = false;
+          renderAll();
+        }, 4000);
+        return;
+      }
+      confirmClearCardioArmed = false;
+      clearTimeout(confirmClearCardioTimer);
+      state.cardio = [];
+      saveState();
+      renderAll();
+      if (activeDrawerClientId) openClientDrawer(activeDrawerClientId, 'cardio');
+      showToast('All cardio logs cleared — all clients reset to 0.0 hrs.');
+    }
+
+    function getClientMetrics(c) {
+      const addedSessions = state.sessions.filter(s => s.clientId === c.id && !s.isSample).length;
+      const completed = c.baseCompleted + addedSessions;
+      const leftover = Math.max(0, c.total - completed);
+      const pct = c.total > 0 ? Math.min(100, (completed / c.total) * 100) : 0;
+      const logs = state.sessions.filter(s => s.clientId === c.id);
+      const avgRating = logs.length ? (logs.reduce((a, b) => a + Number(b.rating), 0) / logs.length).toFixed(1) : null;
+      const cLogs = state.cardio.filter(x => x.clientId === c.id);
+      const totalCardioMin = cLogs.reduce((a, b) => a + Number(b.minutes), 0);
+      return { completed, leftover, pct, avgRating, logs, cLogs, totalCardioHours: (totalCardioMin / 60).toFixed(1) };
+    }
+
+    function cardioStatusBadge(mins) {
+      if (mins >= 30 && mins <= 60) return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300">On Target 30–60m</span>`;
+      if (mins < 30) return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300">Under 30m</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">Over 60m</span>`;
+    }
+
+    function ratingBadge(r) {
+      const n = Number(r);
+      const cls = n >= 8 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300' : n >= 5 ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300';
+      return `<span class="px-2 py-0.5 rounded-full text-xs font-bold ${cls}">${n}/10</span>`;
+    }
+
+    // ==================== PIN LOCK ====================
+    function enterPin(d) {
+      if (pinBuffer.length >= 4) return;
+      pinBuffer += d;
+      updatePinDots();
+      if (pinBuffer.length === 4) {
+        setTimeout(() => {
+          if (pinBuffer === getPin()) {
+            document.getElementById('lockScreen').classList.add('hidden');
+            document.getElementById('appShell').classList.remove('hidden');
+            pinBuffer = '';
+            updatePinDots();
+            renderAll();
+            lucide.createIcons();
+          } else {
+            document.getElementById('pinError').textContent = 'Incorrect PIN';
+            document.getElementById('pinDots').classList.add('shake');
+            setTimeout(() => {
+              document.getElementById('pinDots').classList.remove('shake');
+              pinBuffer = '';
+              updatePinDots();
+            }, 350);
+          }
+        }, 100);
+      }
+    }
+    function backspacePin() { pinBuffer = pinBuffer.slice(0, -1); updatePinDots(); }
+    function clearPin() { pinBuffer = ''; updatePinDots(); }
+    function updatePinDots() {
+      document.querySelectorAll('#pinDots .pin-dot').forEach((dot, i) => {
+        dot.classList.toggle('bg-brand-400', i < pinBuffer.length);
+        dot.classList.toggle('border-brand-400', i < pinBuffer.length);
+      });
+    }
+    function lockApp() {
+      document.getElementById('appShell').classList.add('hidden');
+      document.getElementById('lockScreen').classList.remove('hidden');
+      pinBuffer = '';
+      updatePinDots();
+      document.getElementById('pinError').textContent = '';
+    }
+    function changePin(e) {
+      e.preventDefault();
+      if (document.getElementById('curPin').value !== getPin()) return showToast('Current PIN wrong');
+      const np = document.getElementById('newPin').value;
+      if (!/^\d{4}$/.test(np)) return showToast('Use 4 digits');
+      localStorage.setItem(PIN_KEY, np);
+      e.target.reset();
+      showToast('PIN updated!');
+    }
+
+    // ==================== THEME & TABS ====================
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+      lucide.createIcons();
+    }
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.className = b.dataset.tab === tab
+          ? 'nav-tab px-3 py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-brand-700 dark:text-brand-300 shadow-sm transition'
+          : 'nav-tab px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 transition';
+      });
+      document.querySelectorAll('.mnav-tab').forEach(b => {
+        b.className = b.dataset.tab === tab
+          ? 'mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/60'
+          : 'mnav-tab flex flex-col items-center gap-0.5 py-1 rounded-xl text-[10px] font-medium text-slate-500';
+      });
+      renderAll();
+    }
+
+    // ==================== RENDERING ====================
+    function renderAll() {
+      document.getElementById('todayLabel').textContent = new Intl.DateTimeFormat('en-MY', { timeZone: 'Asia/Kuala_Lumpur', weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }).format(new Date());
+      populateSelects();
+      renderOverview();
+      renderClients();
+      renderCardioSummary();
+      renderMasterDiary();
+      renderCalendar();
+      lucide.createIcons();
+    }
+
+    function populateSelects() {
+      const opts = state.clients.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join('');
+      ['sClient', 'cdClient', 'diaryClientSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = opts;
+      });
+      const df = document.getElementById('diaryFilterClient');
+      if (df) {
+        const prev = df.value;
+        df.innerHTML = `<option value="all">All Clients</option>` + opts;
+        if ([...df.options].some(o => o.value === prev)) df.value = prev;
+      }
+    }
+
+    function renderOverview() {
+      const activeClients = state.clients.filter(c => c.status === 'Active').length;
+      let totalSess = 0, totalComp = 0;
+      state.clients.forEach(c => {
+        const m = getClientMetrics(c);
+        totalSess += c.total;
+        totalComp += m.completed;
+      });
+      const leftover = Math.max(0, totalSess - totalComp);
+      const pct = totalSess > 0 ? ((totalComp / totalSess) * 100).toFixed(1) : '0.0';
+      const avg = state.sessions.length ? (state.sessions.reduce((a, b) => a + Number(b.rating), 0) / state.sessions.length).toFixed(1) : '-';
+
+      document.getElementById('kpiActiveClients').textContent = activeClients;
+      document.getElementById('kpiTotalSessions').textContent = totalSess;
+      document.getElementById('kpiCompleted').textContent = totalComp;
+      document.getElementById('kpiLeftover').textContent = leftover;
+      document.getElementById('kpiCompletionPct').textContent = `${pct}%`;
+      document.getElementById('kpiAvgRating').textContent = avg === '-' ? '-' : `${avg}/10`;
+
+      const sorted = [...state.sessions].sort((a, b) => (`${b.date} ${b.time}`).localeCompare(`${a.date} ${a.time}`));
+      document.getElementById('overviewRecentSessions').innerHTML = sorted.slice(0, 6).map(s => {
+        const c = state.clients.find(x => x.id === s.clientId);
+        return `
+          <div onclick="openClientDrawer('${s.clientId}')" class="flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-100 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition">
+            <div class="min-w-0">
+              <div class="font-semibold text-sm truncate">${esc(c ? c.name : '')} <span class="text-xs font-normal text-slate-400">· ${s.date} ${s.time}</span></div>
+              <p class="text-xs text-slate-500 truncate">${esc(s.focus)}</p>
+            </div>
+            ${ratingBadge(s.rating)}
+          </div>`;
+      }).join('');
+
+      document.getElementById('overviewCardioSnap').innerHTML = state.cardio.slice(0, 5).map(cd => {
+        const c = state.clients.find(x => x.id === cd.clientId);
+        return `
+          <div class="flex items-center justify-between text-xs p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/50">
+            <span class="font-semibold truncate mr-2">${esc(c ? c.name : '')}</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-slate-500">${cd.minutes}m</span>
+              ${cardioStatusBadge(cd.minutes)}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setClientFilter(f) {
+      clientFilter = f;
+      document.querySelectorAll('.cf-btn').forEach(b => {
+        b.className = b.dataset.cf === f
+          ? 'cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white'
+          : 'cf-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800';
+      });
+      renderClients();
+    }
+
+    function renderClients() {
+      const q = (document.getElementById('clientSearch')?.value || '').toLowerCase();
+      const filtered = state.clients.filter(c => {
+        const matchF = clientFilter === 'All' || c.pkg === clientFilter || c.status === clientFilter;
+        const matchQ = c.name.toLowerCase().includes(q) || (c.email || '').toLowerCase().includes(q) || (c.notes || '').toLowerCase().includes(q);
+        return matchF && matchQ;
+      });
+      document.getElementById('clientsGrid').innerHTML = filtered.map(c => {
+        const m = getClientMetrics(c);
+        const pkgCls = c.pkg === 'PRE-SALES' ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300' : 'bg-brand-100 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300';
+        return `
+          <div onclick="openClientDrawer('${c.id}')" class="cursor-pointer rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:border-brand-400 transition space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="font-bold text-sm truncate">${esc(c.name)}</h3>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-full text-[9px] font-bold ${pkgCls}">${c.pkg}</span>
+              </div>
+              <span class="text-xs font-extrabold text-brand-600 dark:text-brand-400">${m.pct.toFixed(1)}%</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] mb-1">
+                <span class="text-slate-500">Completed: <strong>${m.completed}</strong> / ${c.total}</span>
+                <span class="text-amber-600 dark:text-amber-400 font-semibold">${m.leftover} left</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-brand-600 to-indigo-500" style="width:${m.pct}%"></div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500">
+              <span>Cardio: <strong class="text-emerald-600">${m.totalCardioHours}h</strong></span>
+              <span>Avg: <strong>${m.avgRating ? m.avgRating + '/10' : '-'}</strong></span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderCardioSummary() {
+      const tbody = document.getElementById('cardioSummaryBody');
+      const rowsHtml = state.clients.map(c => {
+        const m = getClientMetrics(c);
+        const last = m.cLogs[0];
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+            <td class="px-4 py-3 font-semibold whitespace-nowrap"><button onclick="openClientDrawer('${c.id}', 'cardio')" class="text-brand-600 dark:text-brand-400 hover:underline">${esc(c.name)}</button></td>
+            <td class="px-4 py-3 font-bold text-emerald-600 dark:text-emerald-400">${m.totalCardioHours} hrs</td>
+            <td class="px-4 py-3">${m.cLogs.length}</td>
+            <td class="px-4 py-3 text-xs">${last ? `${last.speed} km/h · ${last.incline}%` : '-'}</td>
+            <td class="px-4 py-3">${last ? cardioStatusBadge(last.minutes) : '<span class="text-xs text-slate-400">Not started</span>'}</td>
+            <td class="px-4 py-3 text-right">
+              <button onclick="openCardioModal('${c.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-bold">+ Log</button>
+            </td>
+          </tr>`;
+      }).join('');
+      const emptyBanner = state.cardio.length === 0
+        ? `<tr class="bg-emerald-50/50 dark:bg-emerald-950/20"><td colspan="6" class="px-4 py-3 text-center text-xs font-medium text-emerald-700 dark:text-emerald-300">No treadmill sessions logged yet — all clients are at 0.0 hrs. Use <strong>+ Log</strong> or <strong>Log Cardio</strong> to start tracking.</td></tr>`
+        : '';
+      tbody.innerHTML = emptyBanner + rowsHtml;
+    }
+
+    // ==================== CLIENT DRAWER ====================
+    function openClientDrawer(id, subTab = 'sessions') {
+      const c = state.clients.find(x => x.id === id);
+      if (!c) return;
+      activeDrawerClientId = id;
+      const m = getClientMetrics(c);
+
+      document.getElementById('drawerName').textContent = c.name;
+      document.getElementById('drawerPkgBadge').textContent = c.pkg;
+      document.getElementById('drawerPkgBadge').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand-100 text-brand-700 dark:bg-brand-950/60 dark:text-brand-300';
+      document.getElementById('drawerStatusBadge').textContent = c.status;
+      document.getElementById('drawerStatusBadge').className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+      document.getElementById('drawerNotes').textContent = c.notes || '';
+      document.getElementById('drawerContact').textContent = [c.phone, c.email].filter(Boolean).join(' · ');
+
+      document.getElementById('drawerTotal').textContent = c.total;
+      document.getElementById('drawerCompleted').textContent = m.completed;
+      document.getElementById('drawerLeftover').textContent = m.leftover;
+      document.getElementById('drawerPct').textContent = `${m.pct.toFixed(1)}%`;
+
+      document.getElementById('drawerLogSessionBtn').onclick = () => openSessionModal(c.id);
+      document.getElementById('drawerLogCardioBtn').onclick = () => openCardioModal(c.id);
+      document.getElementById('drawerAddDiaryBtn').onclick = () => { closeClientDrawer(); switchTab('diary'); document.getElementById('diaryClientSelect').value = c.id; };
+
+      // Sessions list
+      document.getElementById('drawerSessionsList').innerHTML = m.logs.length ? m.logs.map(s => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+          <div class="flex justify-between items-start gap-2">
+            <div><div class="font-bold text-sm">${esc(s.focus)}</div><div class="text-[11px] text-slate-400">${s.date} · ${s.time}</div></div>
+            ${ratingBadge(s.rating)}
+          </div>
+          ${s.notes ? `<p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">${esc(s.notes)}</p>` : ''}
+        </div>`).join('') : `<p class="text-xs text-slate-400 text-center py-4">No sessions logged yet.</p>`;
+
+      // Cardio list
+      document.getElementById('drawerCardioTotalHours').textContent = `${m.totalCardioHours} hrs`;
+      document.getElementById('drawerCardioList').innerHTML = m.cLogs.length ? m.cLogs.map(cd => `
+        <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div>
+            <div class="text-sm font-bold">${cd.minutes} min <span class="text-xs font-normal text-slate-400">· ${cd.date}</span></div>
+            <div class="text-xs text-slate-500">Speed: ${cd.speed} km/h · Incline: ${cd.incline}%</div>
+          </div>
+          ${cardioStatusBadge(cd.minutes)}
+        </div>`).join('') : `<p class="text-xs text-slate-400 text-center py-4">No treadmill logs yet.</p>`;
+
+      // Diary list
+      const dLogs = state.diary.filter(d => d.clientId === c.id);
+      document.getElementById('drawerLatestWeight').textContent = dLogs[0]?.bodyWeight ? `${dLogs[0].bodyWeight} kg` : '-';
+      document.getElementById('drawerDiaryList').innerHTML = dLogs.length ? dLogs.map(d => renderDiaryCard(d, false)).join('') : `<p class="text-xs text-slate-400 text-center py-4">No PT Diary entries yet.</p>`;
+
+      switchDrawerSubTab(subTab);
+      document.getElementById('clientDrawer').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeClientDrawer() {
+      activeDrawerClientId = null;
+      document.getElementById('clientDrawer').classList.add('hidden');
+    }
+
+    function switchDrawerSubTab(t) {
+      document.querySelectorAll('.dst-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`dst-${t}`).classList.remove('hidden');
+      document.querySelectorAll('.dst-btn').forEach(b => {
+        b.className = b.dataset.dst === t
+          ? 'dst-btn pb-2.5 px-2 text-xs font-bold border-b-2 border-brand-600 text-brand-600 dark:text-brand-400 whitespace-nowrap'
+          : 'dst-btn pb-2.5 px-2 text-xs font-medium border-b-2 border-transparent text-slate-500 whitespace-nowrap';
+      });
+    }
+
+    // ==================== PT DIARY ====================
+    function addExerciseRow() {
+      const wrap = document.getElementById('diaryExerciseRows');
+      const div = document.createElement('div');
+      div.className = 'ex-row grid grid-cols-12 gap-1.5';
+      div.innerHTML = `
+        <input type="text" placeholder="Exercise" class="ex-name col-span-5 px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+        <input type="number" placeholder="Sets" class="ex-sets col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+        <input type="number" placeholder="Reps" class="ex-reps col-span-2 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+        <input type="number" step="0.5" placeholder="kg" class="ex-wt col-span-3 px-2 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs" />
+      `;
+      wrap.appendChild(div);
+    }
+
+    function saveMasterDiary(e) {
+      e.preventDefault();
+      const exercises = [...document.querySelectorAll('#diaryExerciseRows .ex-row')].map(r => ({
+        name: r.querySelector('.ex-name').value.trim(),
+        sets: r.querySelector('.ex-sets').value || '-',
+        reps: r.querySelector('.ex-reps').value || '-',
+        weight: r.querySelector('.ex-wt').value || '0'
+      })).filter(x => x.name);
+
+      state.diary.unshift({
+        id: 'd_' + Date.now(),
+        clientId: document.getElementById('diaryClientSelect').value,
+        date: document.getElementById('diaryDateInput').value,
+        time: document.getElementById('diaryTimeInput').value,
+        bodyWeight: document.getElementById('diaryBodyWeightInput').value || null,
+        exercises,
+        notes: document.getElementById('diaryNotesInput').value.trim()
+      });
+      saveState();
+      document.getElementById('diaryNotesInput').value = '';
+      document.getElementById('diaryBodyWeightInput').value = '';
+      document.getElementById('diaryExerciseRows').innerHTML = '';
+      addExerciseRow();
+      renderMasterDiary();
+      showToast('PT Diary entry saved!');
+    }
+
+    function renderDiaryCard(d, showClient = true) {
+      const c = state.clients.find(x => x.id === d.clientId);
+      const exHtml = (d.exercises || []).map(x => `<li class="flex justify-between text-xs py-1 border-b border-slate-100 dark:border-slate-800 last:border-0"><span>${esc(x.name)}</span><span class="font-semibold">${x.sets} × ${x.reps} @ ${x.weight}kg</span></li>`).join('');
+      return `
+        <div class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              ${showClient ? `<span class="font-bold text-sm text-brand-600 dark:text-brand-400">${esc(c ? c.name : '')}</span> · ` : ''}
+              <span class="text-xs text-slate-500">${d.date} ${d.time}</span>
+            </div>
+            ${d.bodyWeight ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">${d.bodyWeight} kg</span>` : ''}
+          </div>
+          ${exHtml ? `<ul class="bg-white dark:bg-slate-900 rounded-xl px-3 py-1.5">${exHtml}</ul>` : ''}
+          ${d.notes ? `<p class="text-xs text-slate-600 dark:text-slate-300">${esc(d.notes)}</p>` : ''}
+        </div>`;
+    }
+
+    function renderMasterDiary() {
+      const cf = document.getElementById('diaryFilterClient')?.value || 'all';
+      const list = state.diary.filter(d => cf === 'all' || d.clientId === cf);
+      document.getElementById('masterDiaryList').innerHTML = list.length ? list.map(d => renderDiaryCard(d, true)).join('') : `<p class="text-xs text-slate-400 text-center py-8">No diary entries found.</p>`;
+    }
+
+    // ==================== CALENDAR ====================
+    function renderCalendar() {
+      document.getElementById('calendarBookingsList').innerHTML = CALENDAR_BOOKINGS.map(b => `
+        <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
+          <div>
+            <div class="font-bold text-sm">${esc(b.name)}</div>
+            <div class="text-xs text-slate-500">${esc(b.focus)} · ${b.loc}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs font-bold text-blue-600 dark:text-blue-400">${b.date}</div>
+            <div class="text-[11px] text-slate-400">${b.time}</div>
+          </div>
+        </div>`).join('');
+    }
+    function saveCalendarConfig() { showToast('Google Calendar sync settings saved!'); }
+
+    // ==================== MODALS ====================
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function openClientModal() { document.getElementById('clientModal').classList.remove('hidden'); }
+    function saveClient(e) {
+      e.preventDefault();
+      state.clients.unshift({
+        id: 'c_' + Date.now(),
+        name: document.getElementById('cName').value.trim().toUpperCase(),
+        total: Number(document.getElementById('cTotal').value) || 12,
+        baseCompleted: 0,
+        pkg: document.getElementById('cPkg').value,
+        status: 'Active',
+        phone: document.getElementById('cPhone').value.trim(),
+        email: document.getElementById('cEmail').value.trim(),
+        notes: document.getElementById('cNotes').value.trim()
+      });
+      saveState();
+      closeModal('clientModal');
+      e.target.reset();
+      renderAll();
+      showToast('Client added!');
+    }
+
+    function renderRatingPills() {
+      let html = '';
+      for (let i = 1; i <= 10; i++) {
+        const active = i === sRating;
+        html += `<button type="button" onclick="sRating=${i};renderRatingPills();" class="h-9 rounded-lg text-xs font-bold border transition ${active ? 'bg-brand-600 text-white border-brand-600' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700'}">${i}</button>`;
+      }
+      document.getElementById('sRatingPills').innerHTML = html;
+      document.getElementById('sRatingLabel').textContent = `${sRating} / 10`;
+    }
+    function openSessionModal(cid = null) {
+      populateSelects();
+      if (cid) document.getElementById('sClient').value = cid;
+      document.getElementById('sDate').value = mytDate();
+      document.getElementById('sTime').value = mytTime();
+      sRating = 8;
+      renderRatingPills();
+      document.getElementById('sessionModal').classList.remove('hidden');
+    }
+    function saveSession(e) {
+      e.preventDefault();
+      const cid = document.getElementById('sClient').value;
+      state.sessions.unshift({
+        id: 's_' + Date.now(),
+        clientId: cid,
+        date: document.getElementById('sDate').value,
+        time: document.getElementById('sTime').value,
+        focus: document.getElementById('sFocus').value.trim(),
+        rating: sRating,
+        notes: document.getElementById('sNotes').value.trim(),
+        isSample: false
+      });
+      saveState();
+      closeModal('sessionModal');
+      e.target.reset();
+      renderAll();
+      if (activeDrawerClientId === cid) openClientDrawer(cid, 'sessions');
+      showToast('Session logged!');
+    }
+
+    function openCardioModal(cid = null) {
+      populateSelects();
+      if (cid) document.getElementById('cdClient').value = cid;
+      document.getElementById('cdDate').value = mytDate();
+      document.getElementById('cardioModal').classList.remove('hidden');
+    }
+    function saveCardio(e) {
+      e.preventDefault();
+      const cid = document.getElementById('cdClient').value;
+      state.cardio.unshift({
+        id: 'cd_' + Date.now(),
+        clientId: cid,
+        date: document.getElementById('cdDate').value,
+        minutes: Number(document.getElementById('cdMin').value),
+        speed: Number(document.getElementById('cdSpeed').value) || 0,
+        incline: Number(document.getElementById('cdIncline').value) || 0
+      });
+      saveState();
+      closeModal('cardioModal');
+      renderAll();
+      if (activeDrawerClientId === cid) openClientDrawer(cid, 'cardio');
+      showToast('Cardio logged!');
+    }
+
+    // ==================== BACKUP & RESET ====================
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `coach-azizie-studio-${mytDate()}.json`;
+      a.click();
+      showToast('JSON backup exported!');
+    }
+    function exportCSV() {
+      const rows = [['Date', 'Time', 'Client', 'Focus', 'Rating', 'Notes']];
+      state.sessions.forEach(s => {
+        const c = state.clients.find(x => x.id === s.clientId);
+        rows.push([s.date, s.time, c ? c.name : '', s.focus, s.rating, (s.notes || '').replace(/"/g, '""')]);
+      });
+      const csv = rows.map(r => r.map(v => `"${v}"`).join(',')).join('\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+      a.download = `coach-azizie-sessions-${mytDate()}.csv`;
+      a.click();
+      showToast('CSV exported!');
+    }
+    function importJSON(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          state = JSON.parse(ev.target.result);
+          saveState();
+          renderAll();
+          showToast('Backup imported!');
+        } catch { showToast('Invalid JSON'); }
+      };
+      r.readAsText(f);
+    }
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      loadState();
+      renderAll();
+      showToast('Reset to original 16 clients!');
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem(THEME_KEY) === 'dark') document.documentElement.classList.add('dark');
+      loadState();
+      document.getElementById('diaryDateInput').value = mytDate();
+      document.getElementById('diaryTimeInput').value = mytTime();
+      addExerciseRow();
+      setClientFilter('All');
+      switchTab('overview');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
